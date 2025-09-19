@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Résultats de la consultation</title>
+</head>
+<body>
+<h1>Résultats de la consultation</h1>
+
+<div>
+    <h2>Page de Garde :</h2>
+    <img th:src="${pageGardeUrl}" alt="Page de garde" style="max-width: 300px; max-height: 400px;" />
+</div>
+
+<h2>Liste des Inscriptions :</h2>
+<ul>
+    <li th:each="inscription : ${inscriptions}">
+        <span th:text="${inscription.titre}">Titre</span> -
+        <a th:href="${inscription.urlPdf}" target="_blank">Voir le PDF</a>
+    </li>
+</ul>
+
+<br/>
+<a th:href="@{/consultation-titre}">Nouvelle recherche</a>
+</body>
+</html>

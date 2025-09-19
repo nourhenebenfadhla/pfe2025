@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Mise à jour CSR</title>
+</head>
+<body>
+<h1>Mise à jour du statut de la CSR</h1>
+
+<form th:action="@{/admin-pki/update-csr-status}" method="post">
+    <label for="username">Nom d'utilisateur :</label>
+    <input type="text" id="username" name="username" required />
+
+    <label for="status">Statut :</label>
+    <input type="text" id="status" name="status" value="validé" />
+
+    <button type="submit">Mettre à jour</button>
+</form>
+
+<p th:text="${success}" style="color:green;"></p>
+<p th:text="${error}" style="color:red;"></p>
+
+</body>
+</html>

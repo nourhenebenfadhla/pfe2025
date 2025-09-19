@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8" />
+    <title>Liste des Comptes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Arial', sans-serif;
+            color: #343a40;
+        }
+
+        .sidebar {
+            background-color: #212529;
+            min-height: 100vh;
+        }
+
+        .sidebar .nav-link {
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background-color: #495057;
+            color: #fff;
+        }
+
+        .navbar-dark {
+            background-color: #343a40 !important;
+        }
+
+        .content-area {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 1rem;
+            box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+        }
+
+        h3 {
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Tableau amélioré */
+        table.table {
+            border-collapse: separate;
+            border-spacing: 0 0.75rem;
+        }
+
+        table.table thead tr th {
+            background-color: #007bff;
+            color: white;
+            border-radius: 8px;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        table.table tbody tr {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        table.table tbody tr:hover {
+            background-color: #e9f2ff;
+        }
+
+        table.table tbody tr td {
+            padding: 12px 15px;
+            vertical-align: middle;
+            border-top: none;
+            border-bottom: none;
+        }
+
+        .status-actif {
+            color: #198754; /* vert bootstrap */
+            font-weight: 600;
+        }
+
+        .status-inactif {
+            color: #dc3545; /* rouge bootstrap */
+            font-weight: 600;
+        }
+
+        .action-actif, .action-inactif {
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .action-actif {
+            color: #198754;
+        }
+
+        .action-inactif {
+            color: #dc3545;
+        }
+
+        .action-actif:hover, .action-inactif:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <nav class="col-2 sidebar d-flex flex-column p-0 sticky-top">
+            <a class="navbar-brand text-white d-flex align-items-center justify-content-center border-bottom border-secondary py-3"
+               href="#">
+                <i class="bi bi-house-door me-2" style="font-size: 1.5rem;"></i>
+                <span class="fs-5">ONPF</span>
+            </a>
+            <ul class="nav flex-column mt-3 px-2">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">
+                        <i class="bi bi-speedometer2 me-2"></i> Administrateur
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/admin/directions">
+                        <i class="bi bi-building me-2"></i> Gestion Des Directions
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/rh/employees/list">
+                        <i class="bi bi-people-fill me-2"></i> Gestion Des Employés
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/admin/comptes">
+                        <i class="bi bi-person-gear me-2"></i> Gestion Des Comptes
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="col-10 p-0 m-0">
+
+            <!-- Top Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3 mb-3 sticky-top">
+                <div class="container-fluid">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white" href="#" id="profileDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle me-2"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                                <li>
+                                    <form th:action="@{/logout}" method="post" class="dropdown-item p-0">
+                                        <button type="submit" class="btn btn-link text-dark w-100 text-start">
+                                            <i class="bi bi-arrow-bar-right me-2"></i> Logout
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Content Section -->
+            <section class="content-area">
+                <h3>Liste des Comptes</h3>
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Type de Compte</th>
+                        <th>Statut</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!-- Boucle employés -->
+                    <tr th:each="employee : ${employees}">
+                        <td th:text="${employee.username}">Nom Employé</td>
+                        <td th:text="${employee.email}">email@exemple.com</td>
+                        <td>Employé</td>
+                        <td th:class="${employee.enabled ? 'status-actif' : 'status-inactif'}"
+                            th:text="${employee.enabled ? 'Actif' : 'Inactif'}">Statut</td>
+                        <td>
+                            <a th:if="${employee.enabled}" class="action-inactif"
+                               th:href="@{/admin/comptes/deactivate/employee/{id}(id=${employee.id})}">Désactiver</a>
+                            <a th:if="${!employee.enabled}" class="action-actif"
+                               th:href="@{/admin/comptes/activate/employee/{id}(id=${employee.id})}">Activer</a>
+                        </td>
+                    </tr>
+                    <!-- Boucle utilisateurs -->
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.username}">Nom Utilisateur</td>
+                        <td th:text="${user.email}">email@exemple.com</td>
+                        <td>Utilisateur</td>
+                        <td th:class="${user.enabled ? 'status-actif' : 'status-inactif'}"
+                            th:text="${user.enabled ? 'Actif' : 'Inactif'}">Statut</td>
+                        <td>
+                            <a th:if="${user.enabled}" class="action-inactif"
+                               th:href="@{/admin/comptes/deactivate/user/{id}(id=${user.id})}">Désactiver</a>
+                            <a th:if="${!user.enabled}" class="action-actif"
+                               th:href="@{/admin/comptes/activate/user/{id}(id=${user.id})}">Activer</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+</html>

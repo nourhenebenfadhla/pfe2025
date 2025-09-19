@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau des Minutes</title>
+</head>
+<body>
+<h1>Tableau des Minutes de l'Employé</h1>
+
+<!-- Affichage du message d'erreur si nécessaire -->
+<div th:if="${error}">
+    <p th:text="${error}"></p>
+</div>
+
+<!-- Affichage du tableau si les minutes sont présentes -->
+<div th:if="${minutes}">
+    <table border="1">
+        <thead>
+        <tr>
+            <th>Code de Minute</th>
+            <th>Numéro de DIT</th>
+            <th>Type de Titre</th>
+            <th>Date d'Inscription</th>
+            <th>Résultat</th>
+            <th>Réfus</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Boucle pour afficher chaque minute -->
+        <tr th:each="minute : ${minutes}">
+            <td th:text="${minute.coddemins}"></td>
+            <td th:text="${minute.numerodit}"></td>
+            <td th:text="${minute.tytptitre}"></td>
+            <td th:text="${#dates.format(minute.datinsc, 'dd-MM-yyyy')}"></td> <!-- Date formatée -->
+            <td th:text="${minute.resultat}"></td>
+            <td th:text="${minute.vrefus}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Affichage d'un message si aucune minute n'est trouvée -->
+<div th:if="${#lists.isEmpty(minutes)}">
+    <p>Aucune minute trouvée pour cette date.</p>
+</div>
+
+</body>
+</html>
